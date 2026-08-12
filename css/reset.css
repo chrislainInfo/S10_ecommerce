@@ -1,0 +1,104 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==================== DOCUMENT ==================== */
+
+html {
+    min-height: 100%;
+}
+
+/* ==================== BODY ==================== */
+
+body {
+    min-height: 100vh;
+}
+
+
+/* ==================== TITRES ==================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: inherit;
+}
+
+/* ==================== LISTES ==================== */
+
+ul,
+ol {
+    list-style: none;
+}
+
+
+/* ==================== LIENS ==================== */
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==================== IMAGES ==================== */
+
+img,
+picture,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* ==================== FORMULAIRES ==================== */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* ==================== BOUTONS ==================== */
+
+button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* ==================== TEXTAREA ==================== */
+
+textarea {
+    resize: vertical;
+}
+
+
+/* ==================== TABLEAUX ==================== */
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* ==================== ACCESSIBILITÉ ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

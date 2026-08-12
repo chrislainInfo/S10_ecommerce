@@ -1,0 +1,93 @@
+/* ==================== CONTAINER ==================== */
+
+.container {
+    width: min(100% - 3rem, var(--container-max-width));
+    margin-inline: auto;
+}
+
+.container_space {
+    margin-bottom: var(--space-16);
+}
+
+/* ==================== HEADER ==================== */
+
+.header {
+    min-height: clamp(4rem, 10vw, 5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero_buttun {
+    display: flex;
+    gap: var(--space-8);
+}
+
+img[alt="logo"] {
+    width: 13rem;
+}
+
+/* ==================== NAVIGATION ==================== */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-16) * 2) ;
+}
+
+.navigation a {
+    position: relative;
+    color: var(--color-gray-600);
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease-in-out;
+    bottom: -15px;
+}
+
+.navigation a[aria-current="page"] {
+    color: var(--color-primary);
+}
+
+.navigation a[aria-current="page"]::after {
+    width: 100%;
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+/* ==================== MAIN ==================== */
+
+.main {
+    min-height: 100vh;
+}
+
+
+/* ==================== PRODUCTS ==================== */
+
+.products-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: var(--space-8);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+}
+
+/* ==================== FOOTER ==================== */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: var(--space-8);
+}

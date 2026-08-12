@@ -1,0 +1,104 @@
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+
+/* ==================== BODY ==================== */
+
+body {
+    background-color: var(--color-white);
+    color: var(--color-black);
+
+    font-family: var(--font-family);
+    font-size: var(--text-base);
+    font-weight: var(--font-normal);
+
+    line-height: var(--line-height-normal);
+}
+
+
+/* ==================== TITRES ==================== */
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-black);
+
+    font-weight: var(--font-bold);
+    line-height: var(--line-height-tight);
+}
+
+/* ==================== ICONS ==================== */
+
+.ph {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
+/* ==================== PARAGRAPHES ==================== */
+
+p {
+    color: var(--color-gray-500);
+    line-height: var(--line-height-normal);
+}
+
+
+/* ==================== LIENS ==================== */
+
+
+a {
+    color: inherit;
+}
+
+
+a:hover {
+    color: var(--color-primary);
+}
+
+
+/* ==================== IMAGES ==================== */
+
+
+img {
+    vertical-align: middle;
+}
+
+
+/* ==================== FORMULAIRES ==================== */
+
+
+input,
+textarea,
+select {
+    color: var(--color-black);
+}
+
+/* ==================== PLACEHOLDER ==================== */
+
+::placeholder {
+    color: var(--color-gray-500);
+    opacity: 1;
+}
+
+/* ==================== FOCUS ==================== */
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ==================== SÉLECTION ==================== */
+
+
+::selection {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
