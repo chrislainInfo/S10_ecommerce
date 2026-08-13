@@ -7,14 +7,19 @@ const count_cart = document.querySelector(".count")
 
 let cart = JSON.parse(localStorage.getItem("cart")) || []
 
-
 let squeletant = true
 
 /**
- * 
+ * Récupère les produits depuis l'API Fake Store.
+ *
+ * Effectue une requête HTTP avec fetch(), vérifie la réponse
+ * et transmet les données récupérées à la fonction layout().
+ *
+ * @async
+ * @function fetchDatas
+ * @returns {Promise<void>} Une promesse résolue après le traitement des données.
  */
-
-async function fetchDatas () {
+async function fetchDatas() {
 
     try {
         const res = await fetch(api)
@@ -25,20 +30,35 @@ async function fetchDatas () {
 
         const datas = await res.json()
         layout(datas)
+
     } catch (e) {
 
     }
 }
 
 /**
- * 
- * @param {Array} datas : tableau des produit recupere. depuis la fonction fetchDatas
+ * Initialise l'affichage et les interactions de la boutique.
+ *
+ * Cette fonction regroupe les fonctions permettant d'afficher
+ * les produits, les catégories, gérer la recherche et le panier.
+ *
+ * @function layout
+ * @param {Array<Object>} datas Tableau contenant les produits récupérés depuis l'API.
+ * @returns {void}
  */
+function layout(datas) {
 
-function layout (datas) {
-
-    
-    function displayProduct (products) {
+    /**
+     * Affiche dynamiquement les produits dans la grille.
+     *
+     * Vide d'abord le conteneur puis crée une carte HTML
+     * pour chaque produit reçu.
+     *
+     * @function displayProduct
+     * @param {Array<Object>} products Tableau des produits à afficher.
+     * @returns {void}
+     */
+    function displayProduct(products) {
 
         card_container.innerHTML = ""
 
@@ -56,55 +76,94 @@ function layout (datas) {
                 </div>
                 <div class="detail_card">
                     <h3>${el.title}</h3>
-                    <span class="avis"> <i class="ph-fill ph-star"></i>${el.rating.rate} (${el.rating.count}k avis)</span>
+                    <span class="avis">
+                        <i class="ph-fill ph-star"></i>
+                        ${el.rating.rate} (${el.rating.count}k avis)
+                    </span>
                     <span class="price">${el.price} &euro;</span>
                     <div class="bnt_card">
-                        <button class="btn_secondary aciton_btn" data-id="${el.id}">Ajouter au panier</button>
-                        <button class="btn_primary aciton_btn" data-id="${el.id}">Details</button>
+                        <button class="btn_secondary aciton_btn" data-id="${el.id}">
+                            Ajouter au panier
+                        </button>
+                        <button class="btn_primary aciton_btn" data-id="${el.id}">
+                            Details
+                        </button>
                     </div>
                 </div>
             `
+
             card_container.appendChild(card)
-        }) 
+        })
     }
 
-    function displayCategorie (products) {
+    /**
+     * Génère la liste des catégories disponibles.
+     *
+     * Parcourt les produits afin d'extraire les différentes catégories
+     * et les affiche dans la liste des catégories.
+     *
+     * @function displayCategorie
+     * @param {Array<Object>} products Tableau des produits utilisés pour générer les catégories.
+     * @returns {void}
+     */
+    function displayCategorie(products) {
 
-         const incons = {
-            "men's clothing" : "",
-            "jewelery" : "",
-            "electronics" : "",
-            "women's clothing" : "",
+        const incons = {
+            "men's clothing": "",
+            "jewelery": "",
+            "electronics": "",
+            "women's clothing": "",
         }
 
         let curentCategorie = ''
 
         categorie.innerHTML = ""
+
         const first = document.createElement('li')
         first.setAttribute('aria-current', 'location')
-        first.innerHTML = `<a href="#"><i class="ph ph-wall"></i> Toutes les catégories</a>`
+
+        first.innerHTML = `
+            <a href="#">
+                <i class="ph ph-wall"></i>
+                Toutes les catégories
+            </a>
+        `
 
         categorie.appendChild(first)
 
-
         products.forEach(el => {
-            if ( el.category !== curentCategorie ) {
+
+            if (el.category !== curentCategorie) {
+
                 const li = document.createElement('li')
+
                 li.innerHTML = `
-                    <a href="#"><i class="ph ph-wall"></i> ${el.category}</a>
+                    <a href="#">
+                        <i class="ph ph-wall"></i>
+                        ${el.category}
+                    </a>
                 `
+
                 curentCategorie = el.category
 
                 categorie.appendChild(li)
             }
-            
         })
-        
     }
 
-    function searchInput () {
+    /**
+     * Filtre les produits en fonction de la valeur saisie dans la recherche.
+     *
+     * La recherche est effectuée sur le titre de chaque produit
+     * et l'affichage est ensuite mis à jour avec les résultats.
+     *
+     * @function searchInput
+     * @returns {void}
+     */
+    function searchInput() {
 
         const searchValue = input_seach.value.trim().toLowerCase()
+
         const datasFilter = datas.filter(el => {
             return (
                 el.title.toLowerCase().includes(searchValue)
@@ -112,13 +171,17 @@ function layout (datas) {
         })
 
         displayProduct(datasFilter)
-
     }
 
-
-
-
-
+    /**
+     * Met à jour le nombre total de produits présents dans le panier.
+     *
+     * Additionne les quantités de chaque produit du panier
+     * et affiche le résultat dans le compteur de navigation.
+     *
+     * @function updateCartCount
+     * @returns {void}
+     */
     function updateCartCount() {
 
         const totalQuantity = cart.reduce((total, product) => {
@@ -128,19 +191,26 @@ function layout (datas) {
         }, 0)
 
         count_cart.textContent = totalQuantity
-
     }
 
+    /**
+     * Ajoute un produit au panier.
+     *
+     * Si le produit existe déjà dans le panier, sa quantité est augmentée.
+     * Sinon, le produit est ajouté avec une quantité initiale de 1.
+     * Le panier est ensuite sauvegardé dans le localStorage.
+     *
+     * @function addToCart
+     * @param {string|number} productId Identifiant du produit à ajouter.
+     * @returns {void}
+     */
     function addToCart(productId) {
 
         const product = datas.find(el => el.id === Number(productId))
 
-        
         if (!product) return
 
         const existingProduct = cart.find(el => el.id === product.id)
-        console.log(existingProduct)
-        
 
         if (existingProduct) {
 
@@ -163,14 +233,24 @@ function layout (datas) {
                 quantity: 1
 
             })
-
         }
 
         localStorage.setItem("cart", JSON.stringify(cart))
-        updateCartCount()
 
+        updateCartCount()
     }
 
+
+    /**
+     * Gère les clics sur les boutons des cartes produits.
+     *
+     * Utilise la délégation d'événement pour détecter le bouton
+     * d'ajout au panier et récupérer l'identifiant du produit.
+     *
+     * @event click
+     * @param {MouseEvent} e Événement déclenché lors du clic.
+     * @returns {void}
+     */
     card_container.addEventListener("click", (e) => {
 
         const button = e.target.closest(".btn_secondary")
@@ -182,11 +262,11 @@ function layout (datas) {
         addToCart(productId)
     })
 
+
     displayCategorie(datas)
     displayProduct(datas)
 
     input_seach.addEventListener('input', searchInput)
-
 }
 
 fetchDatas()
