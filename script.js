@@ -4,6 +4,12 @@ const card_container = document.querySelector("#content_grid")
 const categorie = document.querySelector("#liste_categorie")
 const input_seach = document.querySelector("#input_seach")
 const count_cart = document.querySelector(".count")
+const cart_modal = document.querySelector("#cart_modal")
+const cart_modal_body = document.querySelector("#cart_modal_body")
+const cart_modal_footer = document.querySelector("#cart_modal_footer")
+const cart_close = document.querySelector("#cart_close")
+const cart_items_count = document.querySelector("#cart_items_count")
+const btn_panier = document.querySelector(".btn_panier")
 
 let cart = []
 
@@ -376,6 +382,322 @@ function layout(datas) {
         count_cart.textContent = totalQuantity
     }
 
+    /**
+     * Ouvre le modal du panier et affiche son contenu.
+     *
+     * @function openCart
+     * @returns {void}
+     */
+    function openCart() {
+
+        displayCart()
+
+        cart_modal.classList.add("is_open")
+
+        cart_modal.setAttribute("aria-hidden", "false")
+
+        document.body.classList.add("cart_open")
+    }
+
+    /**
+     * Ferme le modal du panier.
+     *
+     * @function closeCart
+     * @returns {void}
+     */
+    function closeCart() {
+
+        cart_modal.classList.remove("is_open")
+
+        cart_modal.setAttribute("aria-hidden", "true")
+
+        document.body.classList.remove("cart_open")
+    }
+
+    /**
+     * Affiche les produits présents dans le panier.
+     *
+     * Génère dynamiquement les articles du panier,
+     * leurs quantités, leurs prix et les boutons d'action.
+     *
+     * @function displayCart
+     * @returns {void}
+     */
+    function displayCart() {
+
+        cart_modal_body.innerHTML = ""
+
+        cart_modal_footer.innerHTML = ""
+
+
+        if (cart.length === 0) {
+
+            cart_items_count.textContent = "0 article"
+
+
+            cart_modal_body.innerHTML = `
+                <div class="cart_empty">
+
+                    <i class="ph ph-shopping-cart"></i>
+
+                    <h3>
+                        Votre panier est vide
+                    </h3>
+
+                    <p>
+                        Vous n'avez encore ajouté aucun produit
+                        à votre panier.
+                    </p>
+
+                </div>
+            `
+
+            return
+        }
+
+
+        const totalItems = cart.reduce(
+            (total, product) => {
+                return total + product.quantity
+            },
+            0
+        )
+
+
+        cart_items_count.textContent =
+            `${totalItems} article${totalItems > 1 ? "s" : ""}`
+
+
+        cart.forEach(product => {
+
+            const item = document.createElement("article")
+
+            item.classList.add("cart_item")
+
+            item.innerHTML = `
+
+                <div class="cart_item_image">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.title}"
+                    >
+
+                </div>
+
+
+                <div class="cart_item_info">
+
+                    <h3>
+                        ${product.title}
+                    </h3>
+
+                    <span class="cart_item_category">
+                        ${product.category}
+                    </span>
+
+                    <span class="cart_item_price">
+                        ${product.price.toFixed(2)} &euro;
+                    </span>
+
+                </div>
+
+
+                <div class="cart_quantity">
+
+                    <button
+                        type="button"
+                        class="cart_decrease"
+                        data-id="${product.id}"
+                        aria-label="Diminuer la quantité"
+                    >
+                        <i class="ph ph-minus"></i>
+                    </button>
+
+
+                    <span>
+                        ${product.quantity}
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="cart_increase"
+                        data-id="${product.id}"
+                        aria-label="Augmenter la quantité"
+                    >
+                        <i class="ph ph-plus"></i>
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="cart_delete"
+                    data-id="${product.id}"
+                    aria-label="Supprimer ${product.title}"
+                >
+                    <i class="ph ph-trash"></i>
+                </button>
+
+            `
+
+            cart_modal_body.appendChild(item)
+        })
+
+
+        const totalPrice = cart.reduce(
+            (total, product) => {
+
+                return total +
+                    (product.price * product.quantity)
+
+            },
+            0
+        )
+
+
+        cart_modal_footer.innerHTML = `
+
+            <div class="cart_total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong>
+                    ${totalPrice.toFixed(2)} &euro;
+                </strong>
+
+            </div>
+
+            <button
+                type="button"
+                class="btn_primary"
+            >
+                Passer la commande
+            </button>
+
+        `
+    }
+
+    /**
+     * Modifie la quantité d'un produit dans le panier.
+     *
+     * @function updateCartQuantity
+     * @param {number} productId Identifiant du produit.
+     * @param {number} change Variation de la quantité.
+     * @returns {void}
+     */
+    function updateCartQuantity(productId, change) {
+
+        const product = cart.find(
+            el => el.id === Number(productId)
+        )
+
+
+        if (!product) return
+
+
+        product.quantity += change
+
+
+        if (product.quantity <= 0) {
+
+            cart = cart.filter(
+                el => el.id !== product.id
+            )
+        }
+
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        )
+
+
+        updateCartCount()
+
+        displayCart()
+    }
+
+    /**
+     * Supprime complètement un produit du panier.
+     *
+     * @function removeFromCart
+     * @param {number} productId Identifiant du produit.
+     * @returns {void}
+     */
+    function removeFromCart(productId) {
+
+        cart = cart.filter(
+            product => product.id !== Number(productId)
+        )
+
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        )
+
+
+        updateCartCount()
+
+        displayCart()
+    }
+
+    cart_modal_body.addEventListener("click", (e) => {
+
+        const decreaseButton =
+            e.target.closest(".cart_decrease")
+
+
+        if (decreaseButton) {
+
+            updateCartQuantity(
+                decreaseButton.dataset.id,
+                -1
+            )
+
+            return
+        }
+
+
+        const increaseButton =
+            e.target.closest(".cart_increase")
+
+
+        if (increaseButton) {
+
+            updateCartQuantity(
+                increaseButton.dataset.id,
+                1
+            )
+
+            return
+        }
+
+
+        const deleteButton =
+            e.target.closest(".cart_delete")
+
+
+        if (deleteButton) {
+
+            removeFromCart(
+                deleteButton.dataset.id
+            )
+        }
+    })
+
+    btn_panier.addEventListener("click", openCart)
+    cart_close.addEventListener("click", closeCart)
+    cart_modal.addEventListener("click", (e) => {
+        if (e.target === cart_modal) {
+            closeCart()
+        }
+    })
 
     /**
      * Ajoute un produit au panier.

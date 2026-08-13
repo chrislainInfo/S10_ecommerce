@@ -234,6 +234,60 @@
             &copy; 2025 Bazar. Tous droits réservés.
         </p>
     </footer>
+    
+    <!-- =================== Panier =================== -->
+
+    <div
+        class="cart_modal"
+        id="cart_modal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="cart_modal_content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cart_title"
+        >
+
+            <div class="cart_modal_header">
+
+                <div>
+                    <h2 id="cart_title">Mon panier</h2>
+                    <span id="cart_items_count">
+                        0 article
+                    </span>
+                </div>
+
+                <button
+                    type="button"
+                    class="cart_close"
+                    id="cart_close"
+                    aria-label="Fermer le panier"
+                >
+                    <i class="ph ph-x"></i>
+                </button>
+
+            </div>
+
+
+            <div
+                class="cart_modal_body"
+                id="cart_modal_body"
+            >
+                
+            </div>
+
+
+            <div
+                class="cart_modal_footer"
+                id="cart_modal_footer"
+            ></div>
+
+        </div>
+
+    </div>
+
 
     <script src="./script.js"></script>
 </body>
