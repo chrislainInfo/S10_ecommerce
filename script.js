@@ -134,8 +134,8 @@ function layout(datas) {
     /**
      * Génère la liste des catégories disponibles.
      *
-     * Parcourt les produits afin d'extraire les différentes catégories
-     * et les affiche dans la liste des catégories.
+     * Crée les éléments <li> correspondant aux catégories disponibles
+     * et définit "Toutes les catégories" comme catégorie active par défaut.
      *
      * @function displayCategorie
      * @param {Array<Object>} products Tableau des produits utilisés pour générer les catégories.
@@ -143,22 +143,16 @@ function layout(datas) {
      */
     function displayCategorie(products) {
 
-        const incons = {
-            "men's clothing": "",
-            "jewelery": "",
-            "electronics": "",
-            "women's clothing": "",
-        }
-
         let curentCategorie = ''
 
         categorie.innerHTML = ""
 
-        const first = document.createElement('li')
-        first.setAttribute('aria-current', 'location')
+        const first = document.createElement("li")
+
+        first.setAttribute("aria-current", "location")
 
         first.innerHTML = `
-            <a href="#">
+            <a href="#" data-category="all">
                 <i class="ph ph-wall"></i>
                 Toutes les catégories
             </a>
@@ -166,14 +160,15 @@ function layout(datas) {
 
         categorie.appendChild(first)
 
+
         products.forEach(el => {
 
             if (el.category !== curentCategorie) {
 
-                const li = document.createElement('li')
+                const li = document.createElement("li")
 
                 li.innerHTML = `
-                    <a href="#">
+                    <a href="#" data-category="${el.category}">
                         <i class="ph ph-wall"></i>
                         ${el.category}
                     </a>
@@ -185,6 +180,93 @@ function layout(datas) {
             }
         })
     }
+
+    /**
+     * Filtre les produits selon la catégorie sélectionnée
+     * et met à jour la catégorie actuellement active.
+     *
+     * @function filterByCategory
+     * @param {string} category Catégorie sélectionnée.
+     * @returns {void}
+     */
+    function filterByCategory(category) {
+
+        const categoryItems = categorie.querySelectorAll("li")
+
+        categoryItems.forEach(item => {
+            item.removeAttribute("aria-current")
+        })
+
+        const selectedLink = categorie.querySelector(
+            `a[data-category="${category}"]`
+        )
+
+        if (selectedLink) {
+            selectedLink.parentElement.setAttribute(
+                "aria-current",
+                "location"
+            )
+        }
+
+        if (category === "all") {
+
+            displayProduct(datas)
+
+            return
+        }
+
+        const filteredProducts = datas.filter(product => {
+            return product.category === category
+        })
+
+        displayProduct(filteredProducts)
+    }
+
+    /**
+     * Gère la sélection d'une catégorie au clic.
+     *
+     * Récupère la catégorie sélectionnée depuis l'attribut
+     * data-category et lance le filtrage correspondant.
+     *
+     * @event click
+     * @param {MouseEvent} e Événement déclenché lors du clic.
+     * @returns {void}
+     */
+    categorie.addEventListener("click", (e) => {
+
+        e.preventDefault()
+
+        const link = e.target.closest("a")
+
+        if (!link) return
+
+        const category = link.dataset.category
+
+        filterByCategory(category)
+    })
+
+    /**
+     * Gère les clics sur les catégories.
+     *
+     * Récupère la catégorie sélectionnée depuis l'attribut
+     * data-category puis applique le filtre correspondant.
+     *
+     * @event click
+     * @param {MouseEvent} e Événement déclenché lors du clic.
+     * @returns {void}
+     */
+    categorie.addEventListener("click", (e) => {
+
+        e.preventDefault()
+
+        const link = e.target.closest("a")
+
+        if (!link) return
+
+        const category = link.dataset.category
+
+        filterByCategory(category)
+    })
 
     /**
      * Filtre les produits en fonction de la valeur saisie dans la recherche.
