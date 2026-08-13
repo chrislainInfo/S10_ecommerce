@@ -10,6 +10,41 @@ let cart = JSON.parse(localStorage.getItem("cart")) || []
 let squeletant = true
 
 /**
+ * Affiche un message lorsque les produits ne peuvent pas être chargés.
+ *
+ * Le message est affiché directement dans la zone normalement utilisée
+ * pour afficher les cartes produits.
+ *
+ * @function displayError
+ * @returns {void}
+ */
+function displayError() {
+
+    card_container.innerHTML = `
+        <div class="error_message">
+            <i class="ph ph-warning-circle"></i>
+
+            <div class="error_content">
+                <h3>Impossible de charger les produits</h3>
+                <p>
+                    Une erreur est survenue lors du chargement des données.
+                    Veuillez réessayer.
+                </p>
+
+                <button type="button" id="refresh_products" class="btn_primary">
+                    <i class="ph ph-arrow-clockwise"></i>
+                    Actualiser
+                </button>
+            </div>
+        </div>
+    `
+
+    const refreshButton = document.querySelector("#refresh_products")
+
+    refreshButton.addEventListener("click", fetchDatas)
+}
+
+/**
  * Récupère les produits depuis l'API Fake Store.
  *
  * Effectue une requête HTTP avec fetch(), vérifie la réponse
@@ -32,7 +67,7 @@ async function fetchDatas() {
         layout(datas)
 
     } catch (e) {
-
+        displayError()
     }
 }
 
