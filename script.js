@@ -3,6 +3,9 @@ const api = "https://fakestoreapi.com/products/"
 const card_container = document.querySelector("#content_grid")
 const categorie = document.querySelector("#liste_categorie")
 const input_seach = document.querySelector("#input_seach")
+const count_cart = document.querySelector(".count")
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
 
 
 let squeletant = true
@@ -111,6 +114,73 @@ function layout (datas) {
         displayProduct(datasFilter)
 
     }
+
+
+
+
+
+    function updateCartCount() {
+
+        const totalQuantity = cart.reduce((total, product) => {
+
+            return total + product.quantity
+
+        }, 0)
+
+        count_cart.textContent = totalQuantity
+
+    }
+
+    function addToCart(productId) {
+
+        const product = datas.find(el => el.id === Number(productId))
+
+        
+        if (!product) return
+
+        const existingProduct = cart.find(el => el.id === product.id)
+        console.log(existingProduct)
+        
+
+        if (existingProduct) {
+
+            existingProduct.quantity++
+
+        } else {
+
+            cart.push({
+
+                id: product.id,
+
+                title: product.title,
+
+                price: product.price,
+
+                image: product.image,
+
+                category: product.category,
+
+                quantity: 1
+
+            })
+
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart))
+        updateCartCount()
+
+    }
+
+    card_container.addEventListener("click", (e) => {
+
+        const button = e.target.closest(".btn_secondary")
+
+        if (!button) return
+
+        const productId = button.dataset.id
+
+        addToCart(productId)
+    })
 
     displayCategorie(datas)
     displayProduct(datas)
