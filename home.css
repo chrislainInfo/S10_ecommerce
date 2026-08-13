@@ -193,6 +193,103 @@ section[aria-label="liste des articles"] {
     font-size: var(--text-lg);
 }
 
+/* =================== Skeleton ======================= */
+
+.skeleton {
+    display: block;
+    background-color: var(--color-gray-300);
+    border-radius: var(--radius-md);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animation */
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-gray-200),
+        transparent
+    );
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* =================== Skeleton Category ======================= */
+
+.skeleton_category {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.skeleton_category_icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton_category_text {
+    width: 9rem;
+    height: 1rem;
+}
+
+
+/* =================== Skeleton Card ======================= */
+
+.skeleton_card {
+    overflow: hidden;
+}
+
+.skeleton_category {
+    width: 7rem;
+    height: 1rem;
+}
+
+.skeleton_like {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+}
+
+.skeleton_image {
+    width: 100%;
+    height: 10rem;
+    border-radius: var(--radius-md);
+}
+
+.skeleton_title {
+    width: 85%;
+    height: 1.25rem;
+}
+
+.skeleton_rating {
+    width: 45%;
+    height: 1rem;
+}
+
+.skeleton_price {
+    width: 30%;
+    height: 1.25rem;
+}
+
+.skeleton_button {
+    width: 7rem;
+    height: 2.25rem;
+    border-radius: var(--radius-md);
+}
+
 /* =================== Card ======================= */
 
 .card {
