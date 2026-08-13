@@ -2,6 +2,7 @@ const api = "https://fakestoreapi.com/products/"
 
 const card_container = document.querySelector("#content_grid")
 const categorie = document.querySelector("#liste_categorie")
+const input_seach = document.querySelector("#input_seach")
 
 
 let squeletant = true
@@ -33,9 +34,8 @@ async function fetchDatas () {
 
 function layout (datas) {
 
-    const products = datas
     
-    function displayProduct () {
+    function displayProduct (products) {
 
         card_container.innerHTML = ""
 
@@ -65,7 +65,7 @@ function layout (datas) {
         }) 
     }
 
-    function displayCategorie () {
+    function displayCategorie (products) {
 
          const incons = {
             "men's clothing" : "",
@@ -85,9 +85,7 @@ function layout (datas) {
 
 
         products.forEach(el => {
-            console.log(el)
             if ( el.category !== curentCategorie ) {
-                console.log(el.category)
                 const li = document.createElement('li')
                 li.innerHTML = `
                     <a href="#"><i class="ph ph-wall"></i> ${el.category}</a>
@@ -101,8 +99,23 @@ function layout (datas) {
         
     }
 
-    displayCategorie()
-    displayProduct()
+    function searchInput () {
+
+        const searchValue = input_seach.value.trim().toLowerCase()
+        const datasFilter = datas.filter(el => {
+            return (
+                el.title.toLowerCase().includes(searchValue)
+            )
+        })
+
+        displayProduct(datasFilter)
+
+    }
+
+    displayCategorie(datas)
+    displayProduct(datas)
+
+    input_seach.addEventListener('input', searchInput)
 
 }
 
