@@ -186,12 +186,21 @@ section[aria-label="liste des articles"] {
 
 .detail_card {
     padding: var(--space-6);
+    height: auto;
     min-height: 13rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: var(--space-4);
 }
+
+.detail_card h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+}
+
 
 .avis {
     display: flex;
