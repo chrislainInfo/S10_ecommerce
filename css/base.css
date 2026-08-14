@@ -20,7 +20,6 @@ body {
 
 /* ==================== TITRES ==================== */
 
-
 h1,
 h2,
 h3,
@@ -33,15 +32,19 @@ h6 {
     line-height: var(--line-height-tight);
 }
 
+
 /* ==================== ICONS ==================== */
 
-.ph {
+.ph,
+.fa-solid,
+.fa-regular,
+.fa-brands {
     display: inline-block;
     vertical-align: middle;
-    line-height: 0;
+    line-height: 1;
     color: inherit;
-    font-size: inherit;
 }
+
 
 /* ==================== PARAGRAPHES ==================== */
 
@@ -53,11 +56,9 @@ p {
 
 /* ==================== LIENS ==================== */
 
-
 a {
     color: inherit;
 }
-
 
 a:hover {
     color: var(--color-primary);
@@ -66,7 +67,6 @@ a:hover {
 
 /* ==================== IMAGES ==================== */
 
-
 img {
     vertical-align: middle;
 }
@@ -74,12 +74,12 @@ img {
 
 /* ==================== FORMULAIRES ==================== */
 
-
 input,
 textarea,
 select {
     color: var(--color-black);
 }
+
 
 /* ==================== PLACEHOLDER ==================== */
 
@@ -88,6 +88,7 @@ select {
     opacity: 1;
 }
 
+
 /* ==================== FOCUS ==================== */
 
 :focus-visible {
@@ -95,8 +96,8 @@ select {
     outline-offset: 2px;
 }
 
-/* ==================== SÉLECTION ==================== */
 
+/* ==================== SÉLECTION ==================== */
 
 ::selection {
     background-color: var(--color-primary);

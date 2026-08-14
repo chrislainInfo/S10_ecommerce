@@ -9,30 +9,41 @@
     margin-bottom: var(--space-16);
 }
 
+
 /* ==================== HEADER ==================== */
 
 .header {
     min-height: clamp(4rem, 10vw, 5rem);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    position: relative;
 }
 
-.hero_buttun {
-    display: flex;
-    gap: var(--space-8);
+
+/* ==================== LOGO ==================== */
+
+.header_logo {
+    flex-shrink: 0;
 }
 
-img[alt="logo"] {
+.header_logo img {
     width: 13rem;
 }
 
-/* ==================== NAVIGATION ==================== */
+
+/* ==================== NAVIGATION DESKTOP ==================== */
+
+.header_navigation {
+    display: block;
+}
 
 .navigation {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-16) * 2) ;
+    gap: calc(var(--space-16) * 2);
 }
 
 .navigation a {
@@ -42,12 +53,18 @@ img[alt="logo"] {
 
 .navigation a::after {
     content: "";
+
     position: absolute;
+
     display: block;
+
     width: 0;
     height: 3px;
+
     background-color: var(--color-primary);
+
     transition: width 0.3s ease-in-out;
+
     bottom: -15px;
 }
 
@@ -63,6 +80,43 @@ img[alt="logo"] {
     width: 100%;
 }
 
+
+/* ==================== ACTIONS HEADER ==================== */
+
+.header_actions {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-6);
+
+    flex-shrink: 0;
+}
+
+
+/* ==================== MENU BURGER ==================== */
+
+.menu_toggle {
+    display: none;
+
+    width: 2.5rem;
+    height: 2.5rem;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius-md);
+
+    font-size: var(--text-lg);
+}
+
+
+/* ==================== MENU MOBILE ==================== */
+
+.mobile_menu {
+    display: none;
+}
+
+
 /* ==================== MAIN ==================== */
 
 .main {
@@ -74,20 +128,218 @@ img[alt="logo"] {
 
 .products-layout {
     display: grid;
+
     grid-template-columns: 220px 1fr;
+
     gap: var(--space-8);
 }
 
 .products-grid {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
+
     gap: var(--space-6);
 }
+
 
 /* ==================== FOOTER ==================== */
 
 .footer-grid {
     display: grid;
+
     grid-template-columns: 2fr repeat(3, 1fr);
+
     gap: var(--space-8);
+}
+
+
+/* =====================================================
+   RESPONSIVE HEADER
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .header {
+        min-height: 4.5rem;
+
+        width: min(100% - 2rem, var(--container-max-width));
+    }
+
+
+    /* Logo */
+
+    .header_logo img {
+        width: 9rem;
+    }
+
+
+    /* Cacher navigation desktop */
+
+    .header_navigation {
+        display: none;
+    }
+
+
+    /* Cacher compte */
+
+    .btn_compte {
+        display: none;
+    }
+
+
+    /* Actions */
+
+    .header_actions {
+        margin-left: auto;
+
+        display: flex;
+        align-items: center;
+
+        gap: var(--space-3);
+    }
+
+
+    /* Panier */
+
+    .btn_panier {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+
+    /* Burger */
+
+    .menu_toggle {
+        display: flex;
+
+        order: 2;
+    }
+
+
+    /*
+       Le panier vient avant le burger.
+       Donc :
+
+       LOGO                    PANIER BURGER
+    */
+
+    .btn_panier {
+        order: 1;
+    }
+
+
+    /* =================================================
+       MENU DÉROULANT
+    ================================================= */
+
+    .mobile_menu {
+        position: absolute;
+
+        top: calc(100% + 0.5rem);
+        left: 0;
+        right: 0;
+
+        z-index: 100;
+
+        display: none;
+
+        background-color: var(--color-white);
+
+        border: 1px solid var(--color-gray-300);
+
+        border-radius: var(--radius-lg);
+
+        box-shadow: var(--shadow-md);
+
+        padding: var(--space-4);
+    }
+
+
+    /*
+       Lorsque le menu est ouvert.
+       Cette classe sera ajoutée par le JavaScript
+       du menu burger.
+    */
+
+    .mobile_menu.is_open {
+        display: block;
+    }
+
+
+    /* Navigation mobile */
+
+    .mobile_navigation {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 0;
+    }
+
+
+    .mobile_navigation li {
+        width: 100%;
+    }
+
+
+    .mobile_navigation li + li {
+        border-top: 1px solid var(--color-gray-300);
+    }
+
+
+    .mobile_navigation a {
+        display: flex;
+
+        align-items: center;
+
+        width: 100%;
+
+        min-height: 3.25rem;
+
+        padding-inline: var(--space-3);
+
+        color: var(--color-gray-600);
+    }
+
+
+    .mobile_navigation a[aria-current="page"] {
+        color: var(--color-primary);
+
+        font-weight: var(--font-semibold);
+    }
+
+
+    .mobile_navigation a:hover {
+        color: var(--color-primary);
+    }
+
+}
+
+
+/* =====================================================
+   PETITS ÉCRANS
+===================================================== */
+
+@media (max-width: 450px) {
+
+    .header {
+        width: min(100% - 1.5rem, var(--container-max-width));
+    }
+
+
+    .header_logo img {
+        width: 8rem;
+    }
+
+
+    .header_actions {
+        gap: var(--space-2);
+    }
+
 }

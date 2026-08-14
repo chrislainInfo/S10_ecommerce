@@ -6,11 +6,13 @@
     padding: 0;
 }
 
+
 /* ==================== DOCUMENT ==================== */
 
 html {
     min-height: 100%;
 }
+
 
 /* ==================== BODY ==================== */
 
@@ -30,6 +32,7 @@ h6 {
     font-weight: inherit;
 }
 
+
 /* ==================== LISTES ==================== */
 
 ul,
@@ -40,11 +43,11 @@ ol {
 
 /* ==================== LIENS ==================== */
 
-
 a {
     color: inherit;
     text-decoration: none;
 }
+
 
 /* ==================== IMAGES ==================== */
 
@@ -55,6 +58,7 @@ svg {
     max-width: 100%;
 }
 
+
 /* ==================== FORMULAIRES ==================== */
 
 button,
@@ -64,6 +68,7 @@ select {
     font: inherit;
 }
 
+
 /* ==================== BOUTONS ==================== */
 
 button {
@@ -71,6 +76,7 @@ button {
     background: none;
     cursor: pointer;
 }
+
 
 /* ==================== TEXTAREA ==================== */
 
@@ -85,6 +91,7 @@ table {
     border-collapse: collapse;
     border-spacing: 0;
 }
+
 
 /* ==================== ACCESSIBILITÉ ==================== */
 

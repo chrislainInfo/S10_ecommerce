@@ -1,36 +1,84 @@
-.btn_panier, .btn_compte {
+/* ==================== HEADER ACTIONS ==================== */
+
+.btn_panier,
+.btn_compte {
     font-size: calc(var(--text-base) + var(--text-xs));
 }
+
 
 .btn_panier {
     position: relative;
 }
 
+
 .btn_panier span {
     background-color: var(--color-primary-dark);
+
     color: var(--color-white);
+
     border-radius: 50%;
+
     padding: 1px 4px;
+
     font-size: var(--text-xs);
+
     font-weight: var(--font-semibold);
+
     position: absolute;
+
     top: -2px;
     right: -4px;
 }
 
+
+/* ==================== BUTTONS ==================== */
+
 .btn_primary {
     background-color: var(--color-black);
+
     color: var(--color-white);
+
     padding: var(--space-3) var(--space-4);
+
     text-align: center;
+
     border-radius: var(--radius-lg);
 }
 
+
 .btn_secondary {
     background-color: var(--color-white);
+
     color: var(--color-black);
+
     padding: var(--space-3) var(--space-4);
+
     text-align: center;
+
     border-radius: var(--radius-lg);
+
     border: 1px solid var(--color-gray-300);
+}
+
+
+.btn_primary:hover,
+.btn_secondary:hover {
+    color: inherit;
+}
+
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 800px) {
+
+    .btn_panier {
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 2.5rem;
+        height: 2.5rem;
+    }
 }

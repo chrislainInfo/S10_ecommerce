@@ -802,3 +802,32 @@ function layout(datas) {
 
 
 fetchDatas()
+
+/* =================== MENU MOBILE =================== */
+
+const menuToggle = document.querySelector(".menu_toggle")
+const mobileMenu = document.querySelector("#mobile_menu")
+
+if (menuToggle && mobileMenu) {
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = mobileMenu.classList.toggle("is_open")
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            isOpen
+        )
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen
+                ? "Fermer le menu"
+                : "Ouvrir le menu"
+        )
+
+        menuToggle.innerHTML = isOpen
+            ? `<i class="fa-solid fa-xmark"></i>`
+            : `<i class="fa-solid fa-bars"></i>`
+    })
+}
